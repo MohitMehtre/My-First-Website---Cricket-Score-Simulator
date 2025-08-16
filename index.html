@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Score Keeper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+   <div class="teams"> <span id="Ind"><b>INDIA</b></span>:
+        <span id="indScore">0</span>/
+        <span id="indWic">0</span>
+        <span id="vs">vs</span> <span id="Pak"><b>PAKISTAN</b></span>: <span id="pakScore">0</span>/
+        <span id="pakWic">0</span>
+    </h1></div>
+<br><br>
+<br><br>
+<br>
+<br>
+   
+<div class="hud">
+    <div id="info">
+      <div>  
+<span id="balls">WAITING</span><span id="text"> FOR MATCH <br>TO BEGIN</span></div>
+  <div> <span id="status">MATCH NOT YET STARTED</span></div>
+    </div>
+</div> 
+<br><br>
+<br><br>
+<br><br>
+<br>
+<div class="buttons">
+    
+
+   <!-- <td><input type="button" id="one" value="ONE" onclick="show()"></td>
+        <div id="myDiv" style="display:none"><img id = "myImage" src = "https://i.pinimg.com/originals/c7/75/4e/c7754e319ecf7b8c20760b7f5048d409.gif"></div>
+        <td><input type="button" id="two" value="TWO" onclick="show()"></td>
+            <div id="myDiv2" style="display:none"><img id = "myImage2" src = "https://i.gifer.com/dK.gif"></div>
+            <td><input type="button" id="three" value="THREE" onclick="show()"></td>
+                <div id="myDiv3" style="display:none"><img id = "myImage" src = "https://i.pinimg.com/originals/c7/75/4e/c7754e319ecf7b8c20760b7f5048d409.gif"></div>
+                <td><input type="button" id="four" value="FOUR" onclick="show()"></td>
+                    <div id="myDiv4" style="display:none"><img id = "myImage" src = "https://i.pinimg.com/originals/c7/75/4e/c7754e319ecf7b8c20760b7f5048d409.gif"></div>
+                    <td><input type="button" id="six" value="SIX" onclick="show()"></td>
+                        <div id="myDiv5" style="display:none"><img id = "myImage" src = "https://i.pinimg.com/originals/c7/75/4e/c7754e319ecf7b8c20760b7f5048d409.gif"></div>
+                        <td><input type="button" id="wic" value="WICKET" onclick="show()"></td>
+                            <div id="myDiv6" style="display:none"><img id = "myImage" src = "data:image/jpeg;base64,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"></div>
+                            <td><input type="button" id="dot" value="DOT" onclick="show()"></td>
+                                <div id="myDiv7" style="display:none"><img id = "myImage" src = "https://i.pinimg.com/originals/c7/75/4e/c7754e319ecf7b8c20760b7f5048d409.gif"></div>
+    </table>
+    </div>-->
+    <div id="myDiv1" style="display:none"><img id = "myImage1" src = "https://i.pinimg.com/originals/9b/98/57/9b985780e9bfc401da318073e02865f8.gif"></div>
+    <div id="myDiv2" style="display:none"><img id = "myImage2" src = "https://c.tenor.com/GTrMJsHKlF8AAAAM/happy-japanese-anime.gif"></div>
+    <div id="myDiv3" style="display:none"><img id = "myImage3" src = "https://i.pinimg.com/originals/cd/f1/2b/cdf12b0b87d8cb6813a117df5702c2a5.gif"></div>
+    <div id="myDiv4" style="display:none"><img id = "myImage4" src = "https://bookoftatsujo.files.wordpress.com/2018/12/Lucoa-Cheering.gif"></div>
+    <div id="myDiv5" style="display:none"><img id = "myImage5" src = "https://c.tenor.com/qb9jV5QJ1BYAAAAC/anime-cheer.gif"></div>
+    <div id="myDiv6" style="display:none"><img id = "myImage6" src = "https://i.pinimg.com/originals/ea/6c/68/ea6c68d7b0413027a619d9b192358203.gif"></div>
+    <div id="myDiv7" style="display:none"><img id = "myImage7" src = "https://i.gifer.com/QEMS.gif"></div>-->
+
+    <!--<div id="myDiv1" style="display:none"><img id = "myImage1" src = "https://i.giphy.com/media/l0ExncehJzexFpRHq/giphy.webp"></div>
+    <div id="myDiv2" style="display:none"><img id = "myImage2" src = "https://i.giphy.com/media/26gsqQxPQXHBiBEUU/200.gif"></div>
+    <div id="myDiv3" style="display:none"><img id = "myImage3" src = "https://i.giphy.com/media/3o6nV4ou5FJhtQ4pP2/giphy.webp"></div>
+    <div id="myDiv4" style="display:none"><img id = "myImage4" src = "https://i.giphy.com/media/d1E1szXDsHUs3WvK/giphy.webp"></div>
+    <div id="myDiv5" style="display:none"><img id = "myImage5" src = "https://giphy.com/gifs/studiosoriginals-numbers-gilphabet-l0Ex9pftnvPgw0nPa?utm_source=media-link&utm_medium=landing&utm_campaign=Media%20Links&utm_term="></div>
+    <div id="myDiv6" style="display:none"><img id = "myImage6" src = "https://i.giphy.com/media/JQpWmo3DCjSkd8EQot/giphy.webp"></div>
+    <div id="myDiv7" style="display:none"><img id = "myImage7" src = "https://i.giphy.com/media/JQpWmo3DCjSkd8EQot/giphy.webp"></div>-->
+
+    <table>
+                                <td><button id="one" onclick="show()">ONE</button></td>
+<td><button id="two" onclick="show2()">TWO</button></td>
+<td><button id="three" onclick="show3()">THREE</button></td>
+<td><button id="four" onclick="show4()">FOUR</button></td>
+<td><button id="six" onclick="show5()">SIX</button></td>
+<td><button id="wic" onclick="show6()">WICKET</button></td>
+<td><button id="dot" onclick="show7()">DOT</button></td>
+</table>
+</div>
+   <div class="star"> <button id="start" class="button-49" role="button">Start Match</button></div>
+    <script src="javascript.js"></script>
+</body>
+
+</html>
